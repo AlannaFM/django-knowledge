@@ -57,6 +57,37 @@ def test_markdown_no_template_com_striptags_remove_html():
     assert '<script>' not in html  # proteção contra xss
     assert '<strong>oi</strong>' in html
 
+# xss via markdown
+
+@pytest.mark.parametrize('link', [
+    '[clique](javascript:alert(1))',
+    '[clique](JavaScript:alert(1))',  # maiúsculas também não podem passar
+    '[clique](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)',
+])
+def test_markdown_remove_link_perigoso(link):  # o striptags não pega link em markdown, o nh3 tem que pegar
+    html = markdown_filter(link)
+    assert 'href' not in html
+    assert 'clique' in html  # o texto do link continua aparecendo
+
+
+def test_markdown_mantem_link_https():
+    html = markdown_filter('[site](https://example.com)')
+    assert 'href="https://example.com"' in html
+    assert 'rel="noopener noreferrer"' in html  # o nh3 adiciona sozinho
+
+
+def test_markdown_mantem_formatacao_permitida():
+    html = markdown_filter('*it* e `codigo`\n\n- item\n\n> citação')
+    for tag in ('<em>', '<code>', '<li>', '<blockquote>'):
+        assert tag in html
+
+
+def test_markdown_no_template_remove_link_javascript():
+    """ o caso real: pergunta com link javascript renderizada pelo template """
+    template = Template('{% load knowledge_tags %}{{ texto|striptags|markdown }}')
+    html = template.render(Context({'texto': '[clique](javascript:alert(1))'}))
+    assert 'javascript:' not in html
+
 # templates
 
 def test_existem_templates_para_testar():  # evita que o teste abaixo passe sem testar nada se a pasta mudar
