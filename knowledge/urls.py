@@ -1,5 +1,6 @@
 from django.urls import path, re_path
 
+from knowledge import painel
 from knowledge import views
 
 urlpatterns = [
@@ -21,4 +22,6 @@ urlpatterns = [
             views.knowledge_moderate, name='knowledge_moderate'),
 
     path('ask/', views.knowledge_ask, name='knowledge_ask'),
+
+    path('painel/', painel.knowledge_painel, name='knowledge_painel'),
 ]
