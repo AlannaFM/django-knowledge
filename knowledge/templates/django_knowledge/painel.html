@@ -1,0 +1,136 @@
+{% extends BASE_TEMPLATE|default:'django_knowledge/base.html' %}
+
+{% load i18n %}
+
+{% block knowledge_inner %}
+
+<div class="dk-inner">
+  <div class="dk-roof">
+    <h2><a href="{% url 'knowledge_painel' %}">Painel do Suporte</a></h2>
+    <p class="quiet">Métricas e perguntas pendentes dos últimos {{ dias }} dias</p>
+  </div>
+
+  <div class="dk-content">
+    <div class="dk-widget">
+      <h3>Período</h3>
+      <p>
+        {% for p in periodos %}
+          <a href="?dias={{ p }}"
+             class="dk-label {% if dias == p %}dk-label-info{% endif %}"
+             style="text-decoration: none; margin-right: 6px; padding: 4px 8px; font-size: 12px;">
+            {{ p }} dias
+          </a>
+        {% endfor %}
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+      <div class="dk-widget" style="flex: 1; min-width: 150px;">
+        <h5>Total de perguntas</h5>
+        <h2>{{ total }}</h2>
+      </div>
+
+      <div class="dk-widget" style="flex: 1; min-width: 150px;">
+        <h5>Sem resposta</h5>
+        <h2>
+          {{ sem_resposta }}
+          {% if sem_resposta > 0 %}
+            <span class="dk-label dk-label-warning">pendentes</span>
+          {% else %}
+            <span class="dk-label dk-label-success">em dia</span>
+          {% endif %}
+        </h2>
+      </div>
+
+      <div class="dk-widget" style="flex: 1; min-width: 150px;">
+        <h5>Tempo médio até 1ª resposta</h5>
+        <h2>
+          {% if horas_ate_resposta is not None %}
+            {{ horas_ate_resposta }} h
+          {% else %}
+            <span class="quiet">sem dados</span>
+          {% endif %}
+        </h2>
+      </div>
+    </div>
+
+    <div class="dk-widget">
+      <h3>Perguntas por status</h3>
+      <hr class="light" />
+      {% if por_status %}
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 6px 4px;">Status</th>
+              <th style="text-align: right; padding: 6px 4px;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in por_status %}
+              <tr>
+                <td style="padding: 6px 4px;">
+                  <span class="dk-label dk-label-info">{{ item.status }}</span>
+                </td>
+                <td style="text-align: right; padding: 6px 4px;">{{ item.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="quiet">Nenhuma pergunta no período.</p>
+      {% endif %}
+    </div>
+
+    <div class="dk-widget">
+      <h3>Top 5 categorias com mais demanda</h3>
+      <hr class="light" />
+      {% if categorias %}
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 6px 4px;">Categoria</th>
+              <th style="text-align: right; padding: 6px 4px;">Perguntas</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for categoria in categorias %}
+              <tr>
+                <td style="padding: 6px 4px;">{{ categoria.title }}</td>
+                <td style="text-align: right; padding: 6px 4px;">{{ categoria.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="quiet">Nenhuma categoria cadastrada.</p>
+      {% endif %}
+    </div>
+
+    <div class="dk-widget">
+      <h3>Perguntas sem resposta mais antigas</h3>
+      <hr class="light" />
+      {% if mais_antigas %}
+        <ol class="question-list">
+          {% for question in mais_antigas %}
+            <li style="margin-bottom: 6px;">
+              <a href="{{ question.get_absolute_url }}">{{ question.title }}</a>
+              <span class="dk-label">{{ question.status }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="quiet">Todas as perguntas possuem resposta.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="dk-sidebar">
+    <div class="inner">
+      {% include "django_knowledge/sidebar.html" %}
+    </div>
+  </div>
+
+  <div class="clear"></div>
+</div>
+
+{% endblock knowledge_inner %}
