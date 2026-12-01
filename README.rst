@@ -158,17 +158,6 @@ Opção                               Para que serve                            
 ==================================  =====================================================  =========
 
 
-Como contribuir
----------------
-
-- Crie uma branch a partir da ``develop`` (``fix/...``, ``feature/...``,
-  ``chore/...`` ou ``docs/...``).
-- Nunca faça commit direto na ``develop``: todas as mudanças entram por pull
-  request, revisado por outro integrante.
-- Antes de abrir o pull request, rode ``python manage.py check`` e ``pytest``.
-- Na descrição do pull request, explique o que mudou, mostre o antes e depois e
-  diga como testar.
-
 
 Trabalhos futuros
 -----------------
