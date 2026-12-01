@@ -240,3 +240,34 @@
   .dk-label-success          { background-color: #468847; }
   .dk-label-info             { background-color: #3A87AD; }
 } // .dk-inner
+/* botão de enviar dos formulários no mesmo estilo do botão search */
+.dk-inner .dk-content .dk-widget form.dk-form .form-footer input.submit-question {
+  padding: 8px 16px;
+  background-color: #006700;
+  background-image: linear-gradient(#008f00, #006700);
+  border: 1px solid #003e00;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 15px;
+  line-height: 15px;
+  text-shadow: 1px 1px #000;
+  cursor: pointer; }
+  .dk-inner .dk-content .dk-widget form.dk-form .form-footer input.submit-question:hover {
+    background-color: #005700;
+    background-image: linear-gradient(green, #005700); }
+
+/* listas da lateral sem marcador, com os links em bloco */
+.dk-inner .dk-sidebar ul {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none; }
+  .dk-inner .dk-sidebar ul li a {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #06c;
+    font-size: 14px;
+    text-decoration: none; }
+    .dk-inner .dk-sidebar ul li a:hover {
+      background: #e7e7e7;
+      color: #09f; }
